@@ -4,16 +4,17 @@
   gather_facts: false
   tasks:
     - name: Stop and remove container
-      delegate_to: localhost
       containers.podman.podman_container:
         name: "{{ inventory_hostname }}"
         state: absent
         rm: true
-    - name: Remove potentially stopped container
       delegate_to: localhost
+
+    - name: Remove potentially stopped container
       ansible.builtin.command:
         cmd: podman container rm --ignore {{ inventory_hostname }}
       changed_when: false
+      delegate_to: localhost
 
 - name: Remove dynamic molecule inventory
   hosts: localhost
@@ -23,4 +24,3 @@
       ansible.builtin.file:
         path: "{{ molecule_ephemeral_directory }}/inventory/molecule_inventory.yml"
         state: absent
-...

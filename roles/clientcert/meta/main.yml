@@ -2,11 +2,8 @@
 galaxy_info:
   author: Jacob Hunt
   description: Create signed client certificates
-
   license: GPL-3.0-only
-
-  min_ansible_version: "2.9.10"
-
+  min_ansible_version: 2.14.0
   platforms:
     - name: Fedora
       versions:
@@ -21,11 +18,8 @@ galaxy_info:
         - "8"
         - "7"
         - "9"
-
   galaxy_tags:
     - openssl
     - clientcertficate
     - rootca
-
 dependencies: []
-...
